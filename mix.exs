@@ -7,7 +7,13 @@ defmodule Texmux.MixProject do
       version: "0.1.0",
       elixir: "~> 1.19",
       start_permanent: Mix.env() == :prod,
-      deps: deps()
+      deps: deps(),
+      name: "Texmux",
+      description: "TODO: write a proper description",
+      docs: docs(),
+      package: package(),
+      aliases: aliases(),
+      dialyzer: dialyzer()
     ]
   end
 
@@ -18,9 +24,67 @@ defmodule Texmux.MixProject do
     ]
   end
 
+  def docs do
+    [
+      main: "readme",
+      extras: ["README.md"]
+    ]
+  end
+
+  def package do
+    [
+      name: :texmux,
+      licenses: ["Apache-2.0"],
+      links: %{"GitHub" => "https://github.com/TODO/texmux"}
+    ]
+  end
+
+  def aliases do
+    [
+      check: [
+        "hex.audit",
+        "compile --warnings-as-errors --force",
+        "format --check-formatted",
+        "credo",
+        "deps.unlock --check-unused",
+        "spellweaver.check",
+        "dialyzer"
+      ],
+      precommit: [
+        "hex.audit",
+        "compile --warnings-as-errors --force",
+        "format",
+        "credo",
+        "deps.unlock --unused",
+        "spellweaver.check",
+        "dialyzer",
+        "test"
+      ]
+    ]
+  end
+
+  def cli do
+    [
+      preferred_envs: [precommit: :test]
+    ]
+  end
+
+  def dialyzer do
+    [
+      plt_add_apps: [:mix],
+      ignore_warnings: ".dialyzer_ignore.exs"
+    ]
+  end
+
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:interactive_cmd, "~> 0.1.3"},
+      {:nstandard, "~> 0.3"},
+      {:ex_doc, "~> 0.40", only: [:dev, :test], runtime: false},
+      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
+      {:spellweaver, "~> 0.1", only: [:dev, :test], runtime: false}
       # {:dep_from_hexpm, "~> 0.3.0"},
       # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}
     ]
